@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equazioni di 1° Grado Intere - Materiale didattico del Prof. Vito Leopardi</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX CSS & JS (senza attributo defer per massima affidabilità) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .katex-display { margin: 0.5rem 0; overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+    .nav-item.active {
+      background-color: #eef2ff;
+      color: #4338ca;
+      border-right: 4px solid #4f46e5;
+      font-weight: 600;
+    }
+    @media (max-width: 1023px) {
+      .nav-item.active {
+        border-right: none;
+        border-bottom: 3px solid #4f46e5;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Sidebar Desktop / Header Mobile -->
+  <aside class="bg-white border-b lg:border-b-0 lg:border-r border-slate-200 w-full lg:w-72 lg:fixed lg:inset-y-0 lg:left-0 z-30 flex flex-col shadow-sm">
+    <!-- Logo & Titolo -->
+    <div class="p-5 border-b border-slate-100 flex items-center justify-between lg:block">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          1°
+        </div>
+        <div>
+          <h1 class="font-bold text-slate-900 text-base leading-tight">Equazioni di 1° Grado</h1>
+          <p class="text-xs text-slate-500 font-medium">Intere • Algebra</p>
+        </div>
+      </div>
+      <!-- Pulsante menu mobile -->
+      <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Apri menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Barra di Avanzamento Globale -->
+    <div class="px-5 py-4 bg-slate-50/70 border-b border-slate-100">
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1.5">
+        <span>Progresso Totale</span>
+        <span id="progressText" class="text-indigo-600">0 / 30</span>
+      </div>
+      <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+        <div id="progressBar" class="bg-gradient-to-r from-indigo-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+      <button onclick="resetProgress()" class="mt-2 text-[11px] text-slate-400 hover:text-rose-500 transition-colors underline">
+        Azzera progressi
+      </button>
+    </div>
+
+    <!-- Navigazione -->
+    <nav id="sidebarNav" class="hidden lg:flex flex-col flex-1 py-3 overflow-y-auto">
+      <button data-tab="teoria" onclick="switchTab('teoria')" class="nav-item active flex items-center gap-3 px-5 py-3 text-sm text-left text-slate-600 hover:bg-slate-50 transition-colors">
+        <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold">0</span>
+        <span>Teoria & Principi</span>
+      </button>
+      <button data-tab="guidate" onclick="switchTab('guidate')" class="nav-item flex items-center gap-3 px-5 py-3 text-sm text-left text-slate-600 hover:bg-slate-50 transition-colors">
+        <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold">1</span>
+        <span>Schede Guidate (10)</span>
+      </button>
+      <button data-tab="esercizi" onclick="switchTab('esercizi')" class="nav-item flex items-center gap-3 px-5 py-3 text-sm text-left text-slate-600 hover:bg-slate-50 transition-colors">
+        <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">2</span>
+        <span>Ora tocca a te! (20)</span>
+      </button>
+      <button data-tab="problemi" onclick="switchTab('problemi')" class="nav-item flex items-center gap-3 px-5 py-3 text-sm text-left text-slate-600 hover:bg-slate-50 transition-colors">
+        <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold">3</span>
+        <span>Problemi</span>
+      </button>
+    </nav>
+
+    <!-- Footer Sidebar -->
+    <div class="hidden lg:block p-4 border-t border-slate-100 bg-slate-50/50">
+      <p class="text-xs font-medium text-slate-500 text-center">Materiale didattico del Prof. Vito Leopardi</p>
+    </div>
+  </aside>
+
+  <!-- Area Contenuto Principale -->
+  <main class="flex-1 lg:ml-72 min-h-screen flex flex-col">
+    <!-- Toast / Messaggio non invasivo -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white transition-all"></div>
+
+    <div class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+      <!-- ===================================== -->
+      <!-- SEZIONE 0: TEORIA & PRINCIPI          -->
+      <!-- ===================================== -->
+      <section id="tab-teoria" class="tab-content space-y-6">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-br from-indigo-600 to-blue-600 rounded-2xl p-6 sm:p-8 text-white shadow-md">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold uppercase tracking-wider mb-3">Algebra • Quaderno Operativo</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Le Equazioni di 1° Grado Intere</h2>
+          <p class="text-indigo-100 text-sm sm:text-base max-w-2xl">
+            Un'equazione di primo grado intera in forma normale (o canonica) si scrive come:
+          </p>
+          <div class="mt-4 inline-block bg-white/15 backdrop-blur-sm border border-white/25 rounded-xl px-6 py-3 text-xl sm:text-2xl font-bold">
+            $$a x = b \qquad (a, b \in \mathbb{R})$$
+          </div>
+          <p class="mt-3 text-xs sm:text-sm text-indigo-100">
+            dove <strong>$a$</strong> è il coefficiente dell'incognita <strong>$x$</strong> e <strong>$b$</strong> è il termine noto.
+          </p>
+        </div>
+
+        <!-- I Principi di Equivalenza -->
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm">1°</span>
+              <h3 class="font-bold text-slate-900 text-base">1° Principio di Equivalenza</h3>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+              Aggiungendo o sottraendo a entrambi i membri uno stesso numero o espressione algebrica, si ottiene un'equazione equivalente.
+            </p>
+            <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100 text-xs sm:text-sm text-indigo-900">
+              <strong>→ Regola del trasporto:</strong> si può spostare un termine da un membro all'altro <em>cambiandogli il segno</em>.
+            </div>
+            <div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+              <strong class="text-indigo-700 block mb-1.5">Esempio immediato:</strong>
+              <div class="space-y-1">
+                <div>$$3x \color{#4f46e5}{- 4} = 11$$</div>
+                <div class="text-xs text-slate-500">Trasporto $-4$ a destra cambiandolo in $+4$:</div>
+                <div>$$3x = 11 \color{#4f46e5}{+ 4} \Rightarrow 3x = 15$$</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm">2°</span>
+              <h3 class="font-bold text-slate-900 text-base">2° Principio di Equivalenza</h3>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-3">
+              Moltiplicando o dividendo entrambi i membri per uno stesso numero <strong>diverso da zero</strong>, si ottiene un'equazione equivalente.
+            </p>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100 text-xs sm:text-sm text-emerald-900">
+              <strong>→ A cosa serve:</strong> elimina i denominatori numerici (moltiplicando per il <em>m.c.m.</em>) e isola la $x$ dividendo per $a$.
+            </div>
+            <div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+              <strong class="text-emerald-700 block mb-1.5">Esempio immediato:</strong>
+              <div class="space-y-1.5">
+                <div class="text-xs text-slate-500">1. Elimino il denominatore (moltiplico per $2$):</div>
+                <div>$$\frac{x}{2} = 5 \;\xrightarrow{\cdot 2}\; \cancel{2}\cdot\frac{x}{\cancel{2}} = 5\cdot 2 \Rightarrow x = 10$$</div>
+                <div class="text-xs text-slate-500 pt-1">2. Isolo la $x$ (divido per $3$):</div>
+                <div>$$3x = 15 \;\xrightarrow{: 3}\; \frac{\cancel{3}x}{\cancel{3}} = \frac{15}{3} \Rightarrow x = 5$$</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bilancia Interattiva dei Principi di Equivalenza -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-6 bg-blue-600 rounded-full inline-block"></span>
+                La Bilancia Interattiva dei Principi
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500">Osserva come si mantiene l'equilibrio applicando le stesse operazioni su entrambi i piatti.</p>
+            </div>
+            <button onclick="resetBalance()" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              ↺ Ricomincia
+            </button>
+          </div>
+
+          <!-- Area Grafica Bilancia -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-6 flex flex-col items-center">
+            <!-- Personalizzazione Equazione (ax + b = c) -->
+            <div class="w-full max-w-md mb-4 p-3 rounded-xl bg-white border border-slate-200 shadow-sm flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
+              <span class="font-semibold text-slate-600">Modifica:</span>
+              <input id="balInputA" type="number" value="2" step="1" class="w-14 px-2 py-1 rounded-lg border border-slate-300 text-center font-bold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Coefficiente a" />
+              <span class="font-bold text-slate-700">$x + ($</span>
+              <input id="balInputB" type="number" value="3" step="1" class="w-14 px-2 py-1 rounded-lg border border-slate-300 text-center font-bold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Termine noto b" />
+              <span class="font-bold text-slate-700">$) =$</span>
+              <input id="balInputC" type="number" value="7" step="1" class="w-14 px-2 py-1 rounded-lg border border-slate-300 text-center font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Termine noto c" />
+              <button onclick="loadCustomBalance()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition">
+                Carica
+              </button>
+            </div>
+
+            <!-- Equazione Corrente -->
+            <div class="mb-4 px-5 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-lg sm:text-xl font-extrabold text-slate-800" id="balanceEqDisplay">
+              $2x + 3 = 7$
+            </div>
+
+            <!-- SVG Bilancia -->
+            <div class="w-full max-w-md relative py-2">
+              <svg viewBox="0 0 400 175" class="w-full h-auto overflow-visible">
+                <!-- Base e Fulcro -->
+                <polygon points="180,165 220,165 200,115" fill="#475569" />
+                <rect x="145" y="162" width="110" height="8" rx="4" fill="#334155" />
+                <circle cx="200" cy="115" r="7" fill="#6366f1" stroke="#fff" stroke-width="2" />
+
+                <!-- Asta basculante (ruota attorno a 200,115) -->
+                <g id="balanceBeam" style="transform-origin: 200px 115px; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                  <line x1="70" y1="115" x2="330" y2="115" stroke="#334155" stroke-width="6" stroke-linecap="round" />
+
+                  <!-- Piatto Sinistro -->
+                  <g id="leftPan" style="transform-origin: 70px 115px; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                    <line x1="70" y1="115" x2="30" y2="75" stroke="#94a3b8" stroke-width="2" />
+                    <line x1="70" y1="115" x2="110" y2="75" stroke="#94a3b8" stroke-width="2" />
+                    <path d="M 20 75 Q 70 92 120 75 Z" fill="#6366f1" opacity="0.9" />
+                    <text id="leftPanText" x="70" y="65" text-anchor="middle" font-size="16" font-weight="800" fill="#1e293b">2x + 3</text>
+                  </g>
+
+                  <!-- Piatto Destro -->
+                  <g id="rightPan" style="transform-origin: 330px 115px; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                    <line x1="330" y1="115" x2="290" y2="75" stroke="#94a3b8" stroke-width="2" />
+                    <line x1="330" y1="115" x2="370" y2="75" stroke="#94a3b8" stroke-width="2" />
+                    <path d="M 280 75 Q 330 92 380 75 Z" fill="#10b981" opacity="0.9" />
+                    <text id="rightPanText" x="330" y="65" text-anchor="middle" font-size="16" font-weight="800" fill="#1e293b">7</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Messaggio di stato -->
+            <div id="balanceMessage" class="mt-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 text-center">
+              La bilancia è in <strong>equilibrio</strong>. Scegli un'operazione qui sotto!
+            </div>
+
+            <!-- Pulsanti Operazioni -->
+            <div class="mt-4 flex flex-wrap justify-center gap-2">
+              <button id="balBtn1" onclick="applyBalanceOp('step1')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shadow-sm">
+                1° P.E.: Sottrai 3 a entrambi
+              </button>
+              <button id="balBtn2" onclick="applyBalanceOp('step2')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shadow-sm">
+                2° P.E.: Dividi entrambi per 2
+              </button>
+              <button id="balBtnErr" onclick="applyBalanceOp('unbalanced')" class="px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-200 text-xs font-semibold transition">
+                ⚠ Togli 3 solo a sinistra
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- I 5 Passi Risolutivi -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="w-2 h-6 bg-indigo-600 rounded-full inline-block"></span>
+            Procedimento Risolutivo Passo-Passo
+          </h3>
+          <ol class="space-y-3 text-sm text-slate-700">
+            <li class="flex gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <span class="font-bold text-indigo-600 shrink-0">1.</span>
+              <span><strong>Svolgere le moltiplicazioni:</strong> eliminare le parentesi eseguendo i prodotti algebrici.</span>
+            </li>
+            <li class="flex gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <span class="font-bold text-indigo-600 shrink-0">2.</span>
+              <span><strong>Eliminare i denominatori (se presenti):</strong> calcolare il m.c.m. di tutti i denominatori numerici e moltiplicare tutti i termini per il m.c.m. (2° P.E.).</span>
+            </li>
+            <li class="flex gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <span class="font-bold text-indigo-600 shrink-0">3.</span>
+              <span><strong>Trasporto dei termini (1° P.E.):</strong> spostare tutti i termini con l'incognita $x$ a sinistra e tutti i termini noti a destra, cambiando di segno a quelli spostati.</span>
+            </li>
+            <li class="flex gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <span class="font-bold text-indigo-600 shrink-0">4.</span>
+              <span><strong>Somma dei termini simili:</strong> sommare algebricamente fino a ottenere la forma normale $ax = b$.</span>
+            </li>
+            <li class="flex gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <span class="font-bold text-indigo-600 shrink-0">5.</span>
+              <span><strong>Calcolo della soluzione:</strong> dividere entrambi i membri per il coefficiente $a$ (2° P.E.).</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Discussione delle Soluzioni -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="w-2 h-6 bg-amber-500 rounded-full inline-block"></span>
+            Discussione delle Soluzioni (Forma $ax = b$)
+          </h3>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="rounded-xl p-4 bg-emerald-50 border border-emerald-200">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900 text-xs font-bold mb-2">DETERMINATA</span>
+              <p class="text-xs text-emerald-800 mb-2">Se $a \neq 0$</p>
+              <p class="text-sm font-semibold text-emerald-900">Una sola soluzione:</p>
+              <div class="mt-1 text-base font-bold text-emerald-900">$$x = \frac{b}{a}$$</div>
+            </div>
+            <div class="rounded-xl p-4 bg-rose-50 border border-rose-200">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900 text-xs font-bold mb-2">IMPOSSIBILE</span>
+              <p class="text-xs text-rose-800 mb-2">Se $a = 0 \land b \neq 0$</p>
+              <p class="text-sm font-semibold text-rose-900">Forma $0x = b$:</p>
+              <div class="mt-1 text-sm font-bold text-rose-900">Nessuna soluzione ($\nexists x \in \mathbb{R}$)</div>
+            </div>
+            <div class="rounded-xl p-4 bg-amber-50 border border-amber-200">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-xs font-bold mb-2">INDETERMINATA</span>
+              <p class="text-xs text-amber-800 mb-2">Se $a = 0 \land b = 0$</p>
+              <p class="text-sm font-semibold text-amber-900">Forma $0x = 0$:</p>
+              <div class="mt-1 text-sm font-bold text-amber-900">Infinite soluzioni ($\forall x \in \mathbb{R}$)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- SEZIONE 1: SCHEDE GUIDATE (10)        -->
+      <!-- ===================================== -->
+      <section id="tab-guidate" class="tab-content hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h2 class="text-xl font-bold text-slate-900 mb-1">Schede Guidate (10)</h2>
+          <p class="text-sm text-slate-500">Percorso graduale: si parte da <strong>3 schede a coefficienti interi</strong> (Base, Intermedio, Avanzato) per poi passare a <strong>7 schede frazionarie</strong>. Sblocca un passo alla volta per verificare il tuo ragionamento.</p>
+        </div>
+        <div id="guidedContainer" class="space-y-5"></div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- SEZIONE 2: ORA TOCCA A TE! (20)       -->
+      <!-- ===================================== -->
+      <section id="tab-esercizi" class="tab-content hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 mb-1">Ora tocca a te! (20 Esercizi)</h2>
+              <p class="text-sm text-slate-500">Inserisci il risultato (es. <code>-4/3</code>, <code>1</code>) oppure scegli <em>Impossibile</em> / <em>Indeterminata</em>.</p>
+            </div>
+          </div>
+
+          <!-- Filtri rapidi -->
+          <div class="flex flex-wrap gap-2 mt-4">
+            <button data-filter="all" onclick="filterExercises('all')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition">Tutti (20)</button>
+            <button data-filter="interi" onclick="filterExercises('interi')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Coefficienti Interi</button>
+            <button data-filter="frazionari" onclick="filterExercises('frazionari')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Frazionari</button>
+            <button data-filter="speciali" onclick="filterExercises('speciali')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Casi Speciali</button>
+          </div>
+        </div>
+
+        <div id="exercisesContainer" class="grid md:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- SEZIONE 3: PROBLEMI                   -->
+      <!-- ===================================== -->
+      <section id="tab-problemi" class="tab-content hidden space-y-6">
+        <div class="bg-gradient-to-br from-purple-600 to-indigo-600 rounded-2xl p-6 sm:p-8 text-white shadow-md">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold uppercase tracking-wider mb-3">Problem Solving</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">I Problemi con le Equazioni</h2>
+          <p class="text-purple-100 text-sm sm:text-base max-w-2xl">
+            Impara a tradurre un testo dal linguaggio naturale al modello matematico, impostare le condizioni di accettabilità e risolvere problemi reali.
+          </p>
+        </div>
+
+        <!-- Metodo in 4 passi -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-6 bg-purple-600 rounded-full inline-block"></span>
+            Metodo in 4 passi
+          </h3>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <strong class="text-purple-700 block mb-1">1. Comprensione e scelta dell'incognita $x$</strong>
+              <p class="text-xs text-slate-600">Individua la domanda finale e assegna $x$ alla grandezza principale, specificando l'unità di misura (cm, anni, €, km/h).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <strong class="text-purple-700 block mb-1">2. Dizionario Algebrico</strong>
+              <p class="text-xs text-slate-600">
+                • "il doppio" $\rightarrow 2x$ &nbsp;|&nbsp; "supera di 5" $\rightarrow x+5$<br/>
+                • "consecutivi" $\rightarrow x, x+1$ &nbsp;|&nbsp; "la metà" $\rightarrow \frac{1}{2}x$<br/>
+                • "diminuito di 4" $\rightarrow x-4$
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <strong class="text-purple-700 block mb-1">3. Condizioni di Accettabilità (C.A.) ed equazione</strong>
+              <p class="text-xs text-slate-600">Stabilisci il dominio ($x > 0$ per lunghezze/età, $x \in \mathbb{N}$ per oggetti/persone) e traduci l'uguaglianza del testo.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <strong class="text-purple-700 block mb-1">4. Risoluzione algebrica e verifica</strong>
+              <p class="text-xs text-slate-600">Risolvi l'equazione di 1° grado, controlla che il risultato rispetti le C.A. e scrivi la risposta con l'unità di misura.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Problemi Guidati (10) -->
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-900">Problemi Guidati (10)</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Sblocca un passaggio alla volta: <strong>Guida → Modello → Passaggi → Risultato</strong>.</p>
+          </div>
+          <div id="guidedProblemsContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- Problemi di Consolidamento (10) -->
+        <div class="space-y-4 pt-2">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-900 mb-1">Problemi di Consolidamento (10)</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mb-3">Inserisci la risposta numerica (es. <code>16</code>, <code>37 e 38</code> o <code>400</code>) oppure consulta il suggerimento e la soluzione.</p>
+            <div class="flex flex-wrap gap-2">
+              <button data-pfilter="all" onclick="filterProblems('all')" class="pfilter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white transition">Tutti (10)</button>
+              <button data-pfilter="numeri" onclick="filterProblems('numeri')" class="pfilter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Numeri</button>
+              <button data-pfilter="eta_geo" onclick="filterProblems('eta_geo')" class="pfilter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Età & Geometria</button>
+              <button data-pfilter="realta_fisica" onclick="filterProblems('realta_fisica')" class="pfilter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Realtà & Fisica</button>
+            </div>
+          </div>
+          <div id="problemsContainer" class="grid md:grid-cols-2 gap-5"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Footer Mobile -->
+    <footer class="lg:hidden py-4 px-6 border-t border-slate-200 bg-white text-center text-xs text-slate-500 font-medium">
+      Materiale didattico del Prof. Vito Leopardi
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATI: 10 SCHEDE GUIDATE (3 intere graduali + 7 frazionarie)
+    // =========================================================================
+    const guidedData = [
+      {
+        id: '01',
+        badge: 'Base - Coefficienti interi',
+        eq: '3(x - 2) + 5 = 2x + 4',
+        hint: 'Moltiplica 3 per entrambi i termini dentro la parentesi, poi trasporta.',
+        result: 'x = 5',
+        steps: [
+          { label: '1. Moltiplicazioni', tex: '3x - 6 + 5 = 2x + 4' },
+          { label: '2. Riduzione termini noti a sinistra', tex: '3x - 1 = 2x + 4' },
+          { label: '3. Trasporto (1° P.E.)', tex: '3x - 2x = 4 + 1' },
+          { label: '4. Soluzione', tex: 'x = 5' }
+        ]
+      },
+      {
+        id: '02',
+        badge: 'Intermedio - Parentesi e segno meno',
+        eq: '4(x - 1) - 2(x + 3) = 6',
+        hint: 'Attenzione al segno meno davanti alla seconda parentesi: -2·(+3) = -6.',
+        result: 'x = 8',
+        steps: [
+          { label: '1. Moltiplicazioni', tex: '4x - 4 - 2x - 6 = 6' },
+          { label: '2. Riduzione a sinistra', tex: '2x - 10 = 6' },
+          { label: '3. Trasporto (1° P.E.)', tex: '2x = 6 + 10 \\Rightarrow 2x = 16' },
+          { label: '4. Divisione (2° P.E.)', tex: 'x = \\frac{16}{2} = 8' }
+        ]
+      },
+      {
+        id: '03',
+        badge: 'Avanzato - Prodotti da entrambi i lati',
+        eq: '5(2x - 1) - 3(x + 2) = 4(x - 1) + 5',
+        hint: 'Svolgi con cura tutti e tre i prodotti prima del trasporto.',
+        result: 'x = 4',
+        steps: [
+          { label: '1. Moltiplicazioni', tex: '10x - 5 - 3x - 6 = 4x - 4 + 5' },
+          { label: '2. Riduzione termini simili', tex: '7x - 11 = 4x + 1' },
+          { label: '3. Trasporto (1° P.E.)', tex: '7x - 4x = 1 + 11 \\Rightarrow 3x = 12' },
+          { label: '4. Divisione (2° P.E.)', tex: 'x = \\frac{12}{3} = 4' }
+        ]
+      },
+      {
+        id: '04',
+        badge: 'Frazionaria',
+        eq: '\\frac{3}{4}(x-2)-\\frac{1}{3}(x+1) = \\frac{1}{2}(x-3)+\\frac{5}{12}',
+        hint: 'm.c.m. tra 4, 3, 2 e 12 è 12.',
+        result: 'x = -9',
+        steps: [
+          { label: '1. Moltiplicazioni', tex: '\\frac{3}{4}x - \\frac{3}{2} - \\frac{1}{3}x - \\frac{1}{3} = \\frac{1}{2}x - \\frac{3}{2} + \\frac{5}{12}' },
+          { label: '2. m.c.m. = 12 (2° P.E.)', tex: '9x - 18 - 4x - 4 = 6x - 18 + 5' },
+          { label: '3. Trasporto (1° P.E.)', tex: '9x - 4x - 6x = -18 + 5 + 18 + 4' },
+          { label: '4. Forma normale', tex: '-x = 9' },
+          { label: '5. Soluzione', tex: 'x = -9' }
+        ]
+      },
+      {
+        id: '05',
+        badge: 'Frazionaria',
+        eq: '\\frac{2}{3}(x+4)-\\frac{1}{2}(x-1) = \\frac{1}{6}(2x+1)+2',
+        hint: 'Moltiplica ogni termine per il m.c.m. = 6.',
+        result: 'x = 6',
+        steps: [
+          { label: '1. Moltiplicazioni', tex: '\\frac{2}{3}x + \\frac{8}{3} - \\frac{1}{2}x + \\frac{1}{2} = \\frac{1}{3}x + \\frac{1}{6} + 2' },
+          { label: '2. m.c.m. = 6 (2° P.E.)', tex: '4x + 16 - 3x + 3 = 2x + 1 + 12' },
+          { label: '3. Trasporto (1° P.E.)', tex: '4x - 3x - 2x = 1 + 12 - 16 - 3' },
+          { label: '4. Forma normale', tex: '-x = -6' },
+          { label: '5. Soluzione', tex: 'x = 6' }
+        ]
+      },
+      {
+        id: '06',
+        badge: 'Frazionaria',
+        eq: '\\frac{1}{4}(3x-1)-\\frac{1}{3}(2x+3) = \\frac{1}{2}(x-2)-\\frac{1}{12}',
+        hint: 'Fai attenzione al cambio di segno nel trasporto.',
+        result: 'x = -\\frac{2}{5}',
+        steps: [
+          { label: '1. Moltiplicazioni', tex: '\\frac{3}{4}x - \\frac{1}{4} - \\frac{2}{3}x - 1 = \\frac{1}{2}x - 1 - \\frac{1}{12}' },
+          { label: '2. m.c.m. = 12 (2° P.E.)', tex: '9x - 3 - 8x - 12 = 6x - 12 - 1' },
+          { label: '3. Trasporto (1° P.E.)', tex: '9x - 8x - 6x = -12 - 1 + 3 + 12' },
+          { label: '4. Forma normale', tex: '-5x = 2' },
+          { label: '5. Soluzione', tex: 'x = -\\frac{2}{5}' }
+        ]
+      },
+      {
+        id: '07',
+        badge: 'Frazionaria',
+        eq: '\\frac{3}{5}(2x-1)-\\frac{1}{2}(x+3) = \\frac{1}{10}(x-4)-2',
+        hint: 'm.c.m. tra 5, 2 e 10 è 10.',
+        result: 'x = -\\frac{1}{2}',
+        steps: [
+          { label: '1. Moltiplicazioni', tex: '\\frac{6}{5}x - \\frac{3}{5} - \\frac{1}{2}x - \\frac{3}{2} = \\frac{1}{10}x - \\frac{4}{10} - 2' },
+          { label: '2. m.c.m. = 10 (2° P.E.)', tex: '12x - 6 - 5x - 15 = x - 4 - 20' },
+          { label: '3. Trasporto (1° P.E.)', tex: '12x - 5x - x = -4 - 20 + 6 + 15' },
+          { label: '4. Forma normale', tex: '6x = -3' },
+          { label: '5. Soluzione', tex: 'x = -\\frac{3}{6} = -\\frac{1}{2}' }
+        ]
+      },
+      {
+        id: '08',
+        badge: 'Frazionaria',
+        eq: '\\frac{2}{3}(x-2)+\\frac{1}{4}(x+3) = \\frac{1}{2}(x-1)+2',
+        hint: 'Somma algebrica accurata dei termini noti.',
+        result: 'x = 5',
+        steps: [
+          { label: '1. Moltiplicazioni', tex: '\\frac{2}{3}x - \\frac{4}{3} + \\frac{1}{4}x + \\frac{3}{4} = \\frac{1}{2}x - \\frac{1}{2} + 2' },
+          { label: '2. m.c.m. = 12 (2° P.E.)', tex: '8x - 16 + 3x + 9 = 6x - 6 + 24' },
+          { label: '3. Trasporto (1° P.E.)', tex: '8x + 3x - 6x = -6 + 24 + 16 - 9' },
+          { label: '4. Forma normale', tex: '5x = 25' },
+          { label: '5. Soluzione', tex: 'x = 5' }
+        ]
+      },
+      {
+        id: '09',
+        badge: 'Frazionaria',
+        eq: '\\frac{1}{5}(2x-3)-\\frac{3}{2}(x+1) = \\frac{1}{10}(x-1)+\\frac{2}{5}',
+        hint: 'Verifica attentamente la regola dei segni finale.',
+        result: 'x = -2',
+        steps: [
+          { label: '1. Moltiplicazioni', tex: '\\frac{2}{5}x - \\frac{3}{5} - \\frac{3}{2}x - \\frac{3}{2} = \\frac{1}{10}x - \\frac{1}{10} + \\frac{2}{5}' },
+          { label: '2. m.c.m. = 10 (2° P.E.)', tex: '4x - 6 - 15x - 15 = x - 1 + 4' },
+          { label: '3. Trasporto (1° P.E.)', tex: '4x - 15x - x = -1 + 4 + 6 + 15' },
+          { label: '4. Forma normale', tex: '-12x = 24' },
+          { label: '5. Soluzione', tex: 'x = -2' }
+        ]
+      },
+      {
+        id: '10',
+        badge: 'Frazionaria',
+        eq: '\\frac{3}{4}(x+2)-\\frac{5}{6}(x-1) = \\frac{1}{3}(2x+1)-1',
+        hint: 'Ultima scheda guidata: semplifica prima di dividere.',
+        result: 'x = 4',
+        steps: [
+          { label: '1. Moltiplicazioni', tex: '\\frac{3}{4}x + \\frac{3}{2} - \\frac{5}{6}x + \\frac{5}{6} = \\frac{2}{3}x + \\frac{1}{3} - 1' },
+          { label: '2. m.c.m. = 12 (2° P.E.)', tex: '9x + 18 - 10x + 10 = 8x + 4 - 12' },
+          { label: '3. Trasporto (1° P.E.)', tex: '9x - 10x - 8x = 4 - 12 - 18 - 10' },
+          { label: '4. Forma normale', tex: '-9x = -36' },
+          { label: '5. Soluzione', tex: 'x = 4' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DATI: 20 ESERCIZI DI CONSOLIDAMENTO (ORA TOCCA A TE!)
+    // =========================================================================
+    const exercisesData = [
+      { id: 1, type: 'interi', eq: '3(x-2) - 4(x+1) = 2(x-5) - 3', hint: 'Svolgi prima le moltiplicazioni con attenzione ai segni.', answer: '1', displayAnswer: 'x = 1' },
+      { id: 2, type: 'frazionari', eq: '\\frac{1}{2}(x-1) + 2x = \\frac{3}{4}(x+2) - 1', hint: 'm.c.m. tra 2 e 4 è 4.', answer: '4/7', displayAnswer: 'x = \\frac{4}{7}' },
+      { id: 3, type: 'speciali', eq: '\\frac{x+3}{2} - \\frac{2x-1}{3} = 1 - \\frac{x}{6}', hint: 'm.c.m. = 6. Osserva cosa succede ai termini con x (forma 0x = b).', answer: 'impossibile', displayAnswer: '\\text{Impossibile } (\\nexists x \\in \\mathbb{R})' },
+      { id: 4, type: 'speciali', eq: '\\frac{2}{3}(x-3) - \\frac{1}{2}(x-2) = \\frac{1}{6}(x-6)', hint: 'm.c.m. = 6. Osserva cosa succede alla fine (forma 0x = 0).', answer: 'indeterminata', displayAnswer: '\\text{Indeterminata } (\\forall x \\in \\mathbb{R})' },
+      { id: 5, type: 'frazionari', eq: '\\frac{3}{4}(2x-1) - \\frac{1}{2}(x+3) = \\frac{1}{8}(x-2) + 1', hint: 'm.c.m. tra 4, 2 e 8 è 8.', answer: '24/7', displayAnswer: 'x = \\frac{24}{7}' },
+      { id: 6, type: 'frazionari', eq: '\\frac{3x-1}{4} - \\frac{x+2}{3} = \\frac{x-1}{6} - 1', hint: 'Attenzione al segno meno davanti a tutta la frazione (x+2)/3.', answer: '-1', displayAnswer: 'x = -1' },
+      { id: 7, type: 'frazionari', eq: '\\frac{2}{3}(2x-1) - \\frac{3}{2}(x-2) = \\frac{1}{6}(x+8)', hint: 'Elimina i denominatori moltiplicando per 6.', answer: '3', displayAnswer: 'x = 3' },
+      { id: 8, type: 'frazionari', eq: '\\frac{1}{2}(3x+1) - \\frac{2}{5}(x-3) = \\frac{3}{10}(x+2) + 2', hint: 'm.c.m. tra 2, 5 e 10 è 10.', answer: '9/8', displayAnswer: 'x = \\frac{9}{8}' },
+      { id: 9, type: 'frazionari', eq: '\\frac{5}{6}(x-1) - \\frac{3}{4}(x+2) = \\frac{1}{3}(x-3) - 1', hint: 'm.c.m. tra 6, 4 e 3 è 12.', answer: '-4/3', displayAnswer: 'x = -\\frac{4}{3}' },
+      { id: 10, type: 'frazionari', eq: '\\frac{4}{3}(x-2) - \\frac{1}{2}(3x-1) = \\frac{1}{6}(x+4) - 3', hint: 'm.c.m. tra 3, 2 e 6 è 6.', answer: '1/2', displayAnswer: 'x = \\frac{1}{2}' },
+      { id: 11, type: 'interi', eq: '5(x-1) - 2(2x+3) = 3(x-4) + 5', hint: 'Svolgi i prodotti ed elimina le parentesi.', answer: '-2', displayAnswer: 'x = -2' },
+      { id: 12, type: 'interi', eq: '4(2x-3) - 3(x-1) = 2(x+5) - 4', hint: 'Trasporto e riduzione dei termini simili.', answer: '5', displayAnswer: 'x = 5' },
+      { id: 13, type: 'interi', eq: '2(3x+4) - 5(x-2) = 4(x-2) + 5', hint: 'Attenzione alla regola dei segni: -5·(-2) = +10.', answer: '7', displayAnswer: 'x = 7' },
+      { id: 14, type: 'frazionari', eq: '\\frac{2x-1}{3} - \\frac{x+2}{4} = \\frac{x-1}{2}', hint: 'm.c.m. tra 3, 4 e 2 è 12.', answer: '-4', displayAnswer: 'x = -4' },
+      { id: 15, type: 'frazionari', eq: '\\frac{3x+2}{5} - \\frac{2x-1}{2} = \\frac{1-x}{10} + 1', hint: 'm.c.m. tra 5, 2 e 10 è 10.', answer: '-2/3', displayAnswer: 'x = -\\frac{2}{3}' },
+      { id: 16, type: 'frazionari', eq: '\\frac{x-4}{3} + \\frac{2x+1}{6} = \\frac{3x-5}{4} - \\frac{1}{2}', hint: 'm.c.m. tra 3, 6, 4 e 2 è 12.', answer: '7', displayAnswer: 'x = 7' },
+      { id: 17, type: 'frazionari', eq: '\\frac{2(x-1)}{5} - \\frac{x+3}{2} = \\frac{x-7}{10} - 1', hint: 'Sviluppa prima i prodotti a numeratore, poi m.c.m. = 10.', answer: '-1', displayAnswer: 'x = -1' },
+      { id: 18, type: 'frazionari', eq: '\\frac{3x-2}{4} - \\frac{x+1}{3} = \\frac{2x-3}{6} + \\frac{1}{12}', hint: 'm.c.m. tra 4, 3, 6 e 12 è 12.', answer: '5', displayAnswer: 'x = 5' },
+      { id: 19, type: 'frazionari', eq: '\\frac{x+5}{6} - \\frac{2x-3}{8} = \\frac{x-1}{4} + \\frac{1}{3}', hint: 'm.c.m. tra 6, 8, 4 e 3 è 24.', answer: '27/8', displayAnswer: 'x = \\frac{27}{8}' },
+      { id: 20, type: 'frazionari', eq: '\\frac{4x-1}{3} - \\frac{3x+2}{5} = \\frac{5x-4}{15} + 1', hint: 'm.c.m. tra 3, 5 e 15 è 15.', answer: '11/3', displayAnswer: 'x = \\frac{11}{3}' }
+    ];
+
+    // =========================================================================
+    // DATI: 10 PROBLEMI GUIDATI & 10 PROBLEMI DI CONSOLIDAMENTO
+    // =========================================================================
+    const guidedProblemsData = [
+      {
+        id: '01',
+        title: 'Numeri Consecutivi',
+        text: 'La somma di tre numeri naturali consecutivi è uguale a 48. Determina i tre numeri.',
+        guide: 'Poni $x$ = primo numero naturale ($x \\in \\mathbb{N}$). I successivi sono $x+1$ e $x+2$.',
+        model: 'x + (x + 1) + (x + 2) = 48',
+        steps: '3x + 3 = 48 \\Rightarrow 3x = 45 \\Rightarrow x = 15',
+        result: '15,\\; 16,\\; 17'
+      },
+      {
+        id: '02',
+        title: 'Frazioni di un Numero',
+        text: 'Determina un numero sapendo che aggiungendo ai suoi $\\frac{3}{4}$ il numero 5, si ottiene il numero stesso diminuito di 2.',
+        guide: 'Poni $x$ = numero cercato. Traduci "i suoi tre quarti aumentati di 5" e uguaglialo a $x-2$.',
+        model: '\\frac{3}{4}x + 5 = x - 2',
+        steps: '3x + 20 = 4x - 8 \\Rightarrow -x = -28 \\Rightarrow x = 28',
+        result: 'x = 28'
+      },
+      {
+        id: '03',
+        title: 'Età (Futuro)',
+        text: 'Un padre ha 42 anni e suo figlio ne ha 12. Tra quanti anni l\'età del padre sarà il doppio di quella del figlio?',
+        guide: 'Poni $x$ = anni da trascorrere ($x > 0$). Tra $x$ anni il padre avrà $42+x$ anni e il figlio $12+x$.',
+        model: '42 + x = 2(12 + x)',
+        steps: '42 + x = 24 + 2x \\Rightarrow -x = -18 \\Rightarrow x = 18',
+        result: '\\text{Tra } 18 \\text{ anni}'
+      },
+      {
+        id: '04',
+        title: 'Età (Passato)',
+        text: 'Oggi Marco ha il triplo degli anni di Luca. Cinque anni fa la somma delle loro età era 30 anni. Quanti anni hanno oggi?',
+        guide: 'Poni $x$ = età attuale di Luca. Marco ha $3x$ anni. Sottrai 5 a entrambi e somma.',
+        model: '(x - 5) + (3x - 5) = 30',
+        steps: '4x - 10 = 30 \\Rightarrow 4x = 40 \\Rightarrow x = 10',
+        result: '\\text{Luca: } 10,\\; \\text{Marco: } 30'
+      },
+      {
+        id: '05',
+        title: 'Geometria: Rettangolo',
+        text: 'In un rettangolo la base supera l\'altezza di 6 cm. Sapendo che il perimetro è 52 cm, calcola le dimensioni del rettangolo e la sua area.',
+        guide: 'Poni altezza $h = x$ e base $b = x+6$. Usa la formula del perimetro $2(b+h) = 52$.',
+        model: '2[x + (x + 6)] = 52',
+        steps: '4x + 12 = 52 \\Rightarrow 4x = 40 \\Rightarrow x = 10',
+        result: 'h = 10\\text{ cm},\\; b = 16\\text{ cm},\\; Area = 160\\text{ cm}^2'
+      },
+      {
+        id: '06',
+        title: 'Geometria: Triangolo Isoscele',
+        text: 'In un triangolo isoscele il perimetro è 38 cm e ciascuno dei lati obliqui supera la base di 4 cm. Calcola la misura dei tre lati.',
+        guide: 'Poni base $= x$, ciascun lato obliquo $= x+4$. Somma i tre lati.',
+        model: 'x + 2(x + 4) = 38',
+        steps: '3x + 8 = 38 \\Rightarrow 3x = 30 \\Rightarrow x = 10',
+        result: '\\text{Base} = 10\\text{ cm},\\; \\text{Lati} = 14\\text{ cm}'
+      },
+      {
+        id: '07',
+        title: 'Realtà: Spese',
+        text: 'Sara compra 3 quaderni e 2 penne spendendo in totale 13 €. Sapendo che un quaderno costa 1,50 € in più di una penna, calcola il costo di ciascuno.',
+        guide: 'Poni $x$ = prezzo penna, quaderno $= x+1,50$. Imposta la spesa totale.',
+        model: '3(x + 1{,}50) + 2x = 13',
+        steps: '5x + 4{,}50 = 13 \\Rightarrow 5x = 8{,}50 \\Rightarrow x = 1{,}70',
+        result: '\\text{Penna: } 1{,}70\\text{ €},\\; \\text{Quaderno: } 3{,}20\\text{ €}'
+      },
+      {
+        id: '08',
+        title: 'Percentuali e Sconti',
+        text: 'Una giacca viene venduta con uno sconto del 20% al prezzo finale di 96 €. Qual era il prezzo originale della giacca prima dello sconto?',
+        guide: 'Poni $x$ = prezzo originario. Lo sconto è $\\frac{20}{100}x$. Imposta: prezzo iniziale $-$ sconto $= 96$.',
+        model: 'x - \\frac{20}{100}x = 96',
+        steps: '\\frac{80}{100}x = 96 \\Rightarrow \\frac{4}{5}x = 96 \\Rightarrow x = 120',
+        result: '120\\text{ €}'
+      },
+      {
+        id: '09',
+        title: 'Segmenti e Divisioni',
+        text: 'Un nastro lungo 72 cm viene diviso in tre parti. La seconda parte è il doppio della prima e la terza supera la seconda di 7 cm. Calcola le lunghezze.',
+        guide: 'Poni $x$ = prima parte, $2x$ = seconda, $2x+7$ = terza. La loro somma è 72 cm.',
+        model: 'x + 2x + (2x + 7) = 72',
+        steps: '5x + 7 = 72 \\Rightarrow 5x = 65 \\Rightarrow x = 13',
+        result: '13\\text{ cm},\\; 26\\text{ cm},\\; 33\\text{ cm}'
+      },
+      {
+        id: '10',
+        title: 'Fisica: Moto Uniforme',
+        text: 'Due città distano 270 km. Due automobili partono contemporaneamente l\'una verso l\'altra a $80\\text{ km/h}$ e $100\\text{ km/h}$. Dopo quante ore si incontreranno?',
+        guide: 'Usa $s = v \\cdot t$. La somma degli spazi percorsi dalle due auto è 270 km.',
+        model: '80t + 100t = 270',
+        steps: '180t = 270 \\Rightarrow t = \\frac{270}{180} = 1{,}5',
+        result: 't = 1{,}5\\text{ ore (1h 30min)}'
+      }
+    ];
+
+    const problemsData = [
+      { id: 1, type: 'numeri', text: 'La somma di due numeri naturali consecutivi è uguale a 75. Quali sono i due numeri?', hint: 'Imposta x + (x + 1) = 75.', answer: ['37e38', '37,38', '37'], displayAnswer: '37 \\text{ e } 38' },
+      { id: 2, type: 'numeri', text: 'Un numero sommato alla sua metà e alla sua quarta parte dà come risultato 28. Trova il numero.', hint: 'Imposta x + x/2 + x/4 = 28 e moltiplica per m.c.m. = 4.', answer: ['16'], displayAnswer: 'x = 16' },
+      { id: 3, type: 'eta_geo', text: 'Una madre ha 36 anni e sua figlia ne ha 8. Tra quanti anni l\'età della madre sarà il triplo di quella della figlia?', hint: 'Imposta 36 + x = 3(8 + x).', answer: ['6', 'tra6anni'], displayAnswer: '\\text{Tra } 6 \\text{ anni}' },
+      { id: 4, type: 'eta_geo', text: 'In un rettangolo di perimetro 48 cm, la base è il triplo dell\'altezza. Calcola le due dimensioni.', hint: 'Imposta 2(x + 3x) = 48.', answer: ['h=6,b=18', '6e18', '6,18', '6'], displayAnswer: 'h = 6\\text{ cm},\\; b = 18\\text{ cm}' },
+      { id: 5, type: 'eta_geo', text: 'In un triangolo di perimetro 45 cm, il secondo lato supera il primo di 3 cm e il terzo supera il secondo di 3 cm. Calcola i tre lati.', hint: 'Imposta x + (x+3) + (x+6) = 45.', answer: ['12,15,18', '12e15e18', '12'], displayAnswer: '12\\text{ cm},\\; 15\\text{ cm},\\; 18\\text{ cm}' },
+      { id: 6, type: 'realta_fisica', text: 'Al cinema per 4 biglietti interi e 2 ridotti si spendono 44 €. Sapendo che il ridotto costa 2 € in meno dell\'intero, trova i prezzi.', hint: 'Imposta 4x + 2(x - 2) = 44.', answer: ['8e6', '8,6', '8'], displayAnswer: '\\text{Intero: } 8\\text{ €},\\; \\text{Ridotto: } 6\\text{ €}' },
+      { id: 7, type: 'realta_fisica', text: 'Uno smartphone viene venduto con uno sconto del 15% al prezzo finale di 340 €. Calcola il prezzo di listino iniziale.', hint: 'Imposta x - (15/100)x = 340.', answer: ['400', '400€'], displayAnswer: '400\\text{ €}' },
+      { id: 8, type: 'numeri', text: 'Trova tre numeri dispari consecutivi la cui somma sia uguale a 57.', hint: 'Imposta x + (x + 2) + (x + 4) = 57.', answer: ['17,19,21', '17'], displayAnswer: '17,\\; 19,\\; 21' },
+      { id: 9, type: 'eta_geo', text: 'Un\'asta di legno lunga 90 cm viene divisa in due parti in modo che una sia i $\\frac{4}{5}$ dell\'altra. Calcola la lunghezza dei due pezzi.', hint: 'Imposta x + (4/5)x = 90.', answer: ['40e50', '40,50', '50e40', '50'], displayAnswer: '40\\text{ cm e } 50\\text{ cm}' },
+      { id: 10, type: 'realta_fisica', text: 'Un ciclista viaggia a 20 km/h e un pedone a 5 km/h. Partono contemporaneamente l\'uno incontro all\'altro da 50 km. Dopo quanto tempo si incontreranno?', hint: 'Imposta 20t + 5t = 50.', answer: ['2', '2ore', 'dopo2ore'], displayAnswer: '\\text{Dopo } 2 \\text{ ore}' }
+    ];
+
+    const STORAGE_KEY = 'eq1_prof_leopardi_progress_v2';
+    let completedSet = new Set();
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) completedSet = new Set(saved);
+    } catch (e) {
+      completedSet = new Set();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedSet]));
+      } catch (e) {}
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const done = completedSet.size;
+      const total = exercisesData.length + problemsData.length; // 20 + 10 = 30
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('progressText').textContent = `${done} / ${total}`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function resetProgress() {
+      completedSet.clear();
+      saveProgress();
+      renderExercises(currentFilter);
+      renderProblems(currentProblemFilter);
+      showToast('Progressi azzerati.', 'bg-slate-700');
+    }
+
+    function showToast(msg, bgClass = 'bg-emerald-600') {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white transition-all ${bgClass}`;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // =========================================================================
+    // HELPER: KaTeX Rendering & Navigazione Tab
+    // =========================================================================
+    function renderMathIn(el) {
+      if (typeof renderMathInElement === 'function' && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      } else {
+        setTimeout(() => renderMathIn(el), 150);
+      }
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        renderMathIn(target);
+      }
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      const nav = document.getElementById('sidebarNav');
+      if (window.innerWidth < 1024 && nav) nav.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // SEZIONE 1: RENDER SCHEDE GUIDATE (10)
+    // =========================================================================
+    const guidedProgress = {};
+
+    function renderGuided() {
+      const container = document.getElementById('guidedContainer');
+      container.innerHTML = guidedData.map((item, idx) => {
+        guidedProgress[idx] = 0;
+        const badgeClass = idx < 3 ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800';
+        const stepsHtml = item.steps.map((st, sIdx) => `
+          <div id="gstep-${idx}-${sIdx}" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="text-xs font-bold text-indigo-700">${st.label}</span>
+            <span class="text-sm sm:text-base font-medium">$$${st.tex}$$</span>
+          </div>
+        `).join('');
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full ${badgeClass} text-xs font-bold">Scheda Guidata ${item.id}</span>
+                <span class="text-xs font-semibold text-slate-500">${item.badge}</span>
+              </div>
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Risultato: $${item.result}$</span>
+            </div>
+            <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-100 text-center my-3 text-base sm:text-lg overflow-x-auto">
+              $$${item.eq}$$
+            </div>
+            <p class="text-xs text-slate-500 mb-4">💡 <strong>Suggerimento:</strong> ${item.hint}</p>
+
+            <div class="space-y-2.5 mb-4" id="gsteps-wrap-${idx}">
+              ${stepsHtml}
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button onclick="showNextGuidedStep(${idx})" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                Mostra passo successivo
+              </button>
+              <button onclick="showAllGuidedSteps(${idx})" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                Mostra tutto
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      renderMathIn(container);
+    }
+
+    function showNextGuidedStep(idx) {
+      const current = guidedProgress[idx] || 0;
+      const total = guidedData[idx].steps.length;
+      if (current < total) {
+        const el = document.getElementById(`gstep-${idx}-${current}`);
+        if (el) {
+          el.classList.remove('hidden');
+          renderMathIn(el);
+        }
+        guidedProgress[idx] = current + 1;
+      }
+    }
+
+    function showAllGuidedSteps(idx) {
+      const total = guidedData[idx].steps.length;
+      for (let i = 0; i < total; i++) {
+        const el = document.getElementById(`gstep-${idx}-${i}`);
+        if (el) el.classList.remove('hidden');
+      }
+      guidedProgress[idx] = total;
+      renderMathIn(document.getElementById(`gsteps-wrap-${idx}`));
+    }
+
+    // =========================================================================
+    // SEZIONE 2: RENDER 20 ESERCIZI CONSOLIDAMENTO
+    // =========================================================================
+    let currentFilter = 'all';
+
+    function filterExercises(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition';
+        } else {
+          btn.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+      renderExercises(filter);
+    }
+
+    function normalizeAnswer(str) {
+      return (str || '').toLowerCase().replace(/\s+/g, '').replace('x=', '').replace(',', '.');
+    }
+
+    function renderExercises(filter = 'all') {
+      const container = document.getElementById('exercisesContainer');
+      const list = filter === 'all' ? exercisesData : exercisesData.filter(e => e.type === filter);
+
+      container.innerHTML = list.map(ex => {
+        const key = `ex-${ex.id}`;
+        const isDone = completedSet.has(key);
+        const typeLabel = ex.type === 'interi' ? 'Interi' : ex.type === 'frazionari' ? 'Frazionari' : 'Speciale';
+        const badgeColor = ex.type === 'interi' ? 'bg-blue-100 text-blue-700' : ex.type === 'frazionari' ? 'bg-indigo-100 text-indigo-700' : 'bg-amber-100 text-amber-800';
+
+        return `
+          <div id="ex-card-${ex.id}" class="bg-white rounded-2xl border ${isDone ? 'border-emerald-300 ring-1 ring-emerald-200' : 'border-slate-200'} p-5 shadow-sm flex flex-col justify-between transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center text-xs font-bold">${ex.id}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${badgeColor}">${typeLabel}</span>
+                </div>
+                <span id="ex-status-${ex.id}" class="text-xs font-bold ${isDone ? 'text-emerald-600' : 'text-slate-400'}">
+                  ${isDone ? '✓ Completato' : 'Da svolgere'}
+                </span>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-center my-2 overflow-x-auto text-sm sm:text-base">
+                $$${ex.eq}$$
+              </div>
+
+              <div id="ex-hint-${ex.id}" class="hidden mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                💡 ${ex.hint}
+              </div>
+
+              <div id="ex-sol-${ex.id}" class="hidden mt-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 text-center font-semibold">
+                Soluzione: $${ex.displayAnswer}$
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-2.5">
+              <div class="flex gap-2">
+                <input id="ex-input-${ex.id}" type="text" placeholder="Es. -4/3 o impossibile" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button onclick="checkExercise(${ex.id})" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shrink-0">
+                  Verifica
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="toggleEl('ex-hint-${ex.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold transition">
+                  Suggerimento
+                </button>
+                <button onclick="revealSolution(${ex.id})" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-semibold transition">
+                  Mostra Soluzione
+                </button>
+              </div>
+              <div id="ex-feedback-${ex.id}" class="text-xs font-semibold hidden"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderMathIn(container);
+    }
+
+    function toggleEl(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function markCompleted(id) {
+      const key = `ex-${id}`;
+      completedSet.add(key);
+      saveProgress();
+      const card = document.getElementById(`ex-card-${id}`);
+      const status = document.getElementById(`ex-status-${id}`);
+      if (card) card.className = card.className.replace('border-slate-200', 'border-emerald-300 ring-1 ring-emerald-200');
+      if (status) {
+        status.textContent = '✓ Completato';
+        status.className = 'text-xs font-bold text-emerald-600';
+      }
+    }
+
+    function checkExercise(id) {
+      const ex = exercisesData.find(e => e.id === id);
+      const input = document.getElementById(`ex-input-${id}`);
+      const fb = document.getElementById(`ex-feedback-${id}`);
+      const userVal = normalizeAnswer(input.value);
+      const correctVal = normalizeAnswer(ex.answer);
+
+      if (!userVal) {
+        fb.textContent = 'Inserisci una risposta prima di verificare.';
+        fb.className = 'text-xs font-semibold text-amber-600';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      if (userVal === correctVal) {
+        fb.textContent = 'Esatto! Ottimo lavoro!';
+        fb.className = 'text-xs font-semibold text-emerald-600';
+        fb.classList.remove('hidden');
+        markCompleted(id);
+        showToast(`Esercizio ${id} completato!`, 'bg-emerald-600');
+      } else {
+        fb.textContent = 'Non è esatto. Riprova o usa il suggerimento.';
+        fb.className = 'text-xs font-semibold text-rose-600';
+        fb.classList.remove('hidden');
+      }
+    }
+
+    function revealSolution(id) {
+      const sol = document.getElementById(`ex-sol-${id}`);
+      if (sol) {
+        sol.classList.remove('hidden');
+        renderMathIn(sol);
+      }
+      markCompleted(id);
+    }
+
+    // =========================================================================
+    // INIZIALIZZAZIONE
+    // =========================================================================
+    // SEZIONE 3: RENDER PROBLEMI GUIDATI (10) & CONSOLIDAMENTO (10)
+    // =========================================================================
+    const guidedProbProgress = {};
+    let currentProblemFilter = 'all';
+
+    function renderGuidedProblems() {
+      const container = document.getElementById('guidedProblemsContainer');
+      container.innerHTML = guidedProblemsData.map((p, idx) => {
+        guidedProbProgress[idx] = 0;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">Problema Guidato ${p.id} • ${p.title}</span>
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed mb-4">${p.text}</p>
+
+            <div class="space-y-2 mb-4" id="gp-wrap-${idx}">
+              <div id="gp-${idx}-0" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                <strong>1. Guida:</strong> ${p.guide}
+              </div>
+              <div id="gp-${idx}-1" class="hidden p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-sm text-indigo-900 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span class="text-xs font-bold uppercase text-indigo-700">2. Modello</span>
+                <span>$$${p.model}$$</span>
+              </div>
+              <div id="gp-${idx}-2" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span class="text-xs font-bold uppercase text-slate-600">3. Passaggi</span>
+                <span>$$${p.steps}$$</span>
+              </div>
+              <div id="gp-${idx}-3" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-bold text-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span class="text-xs font-bold uppercase text-emerald-700">4. Risultato</span>
+                <span>$$${p.result}$$</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button onclick="showNextGuidedProblemStep(${idx})" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition">
+                Mostra passo successivo
+              </button>
+              <button onclick="showAllGuidedProblemSteps(${idx})" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                Mostra tutto
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      renderMathIn(container);
+    }
+
+    function showNextGuidedProblemStep(idx) {
+      const current = guidedProbProgress[idx] || 0;
+      if (current < 4) {
+        const el = document.getElementById(`gp-${idx}-${current}`);
+        if (el) {
+          el.classList.remove('hidden');
+          renderMathIn(el);
+        }
+        guidedProbProgress[idx] = current + 1;
+      }
+    }
+
+    function showAllGuidedProblemSteps(idx) {
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`gp-${idx}-${i}`);
+        if (el) el.classList.remove('hidden');
+      }
+      guidedProbProgress[idx] = 4;
+      renderMathIn(document.getElementById(`gp-wrap-${idx}`));
+    }
+
+    function filterProblems(filter) {
+      currentProblemFilter = filter;
+      document.querySelectorAll('.pfilter-btn').forEach(btn => {
+        if (btn.dataset.pfilter === filter) {
+          btn.className = 'pfilter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white transition';
+        } else {
+          btn.className = 'pfilter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+      renderProblems(filter);
+    }
+
+    function renderProblems(filter = 'all') {
+      const container = document.getElementById('problemsContainer');
+      const list = filter === 'all' ? problemsData : problemsData.filter(p => p.type === filter);
+
+      container.innerHTML = list.map(p => {
+        const key = `prob-${p.id}`;
+        const isDone = completedSet.has(key);
+        const typeLabel = p.type === 'numeri' ? 'Numeri' : p.type === 'eta_geo' ? 'Età & Geo' : 'Realtà & Fisica';
+        const badgeColor = p.type === 'numeri' ? 'bg-blue-100 text-blue-700' : p.type === 'eta_geo' ? 'bg-purple-100 text-purple-700' : 'bg-amber-100 text-amber-800';
+
+        return `
+          <div id="prob-card-${p.id}" class="bg-white rounded-2xl border ${isDone ? 'border-emerald-300 ring-1 ring-emerald-200' : 'border-slate-200'} p-5 shadow-sm flex flex-col justify-between transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-purple-900 text-white flex items-center justify-center text-xs font-bold">${p.id}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${badgeColor}">${typeLabel}</span>
+                </div>
+                <span id="prob-status-${p.id}" class="text-xs font-bold ${isDone ? 'text-emerald-600' : 'text-slate-400'}">
+                  ${isDone ? '✓ Completato' : 'Da svolgere'}
+                </span>
+              </div>
+
+              <p class="text-sm text-slate-800 leading-relaxed mb-3">${p.text}</p>
+
+              <div id="prob-hint-${p.id}" class="hidden mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                💡 ${p.hint}
+              </div>
+
+              <div id="prob-sol-${p.id}" class="hidden mt-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 text-center font-semibold">
+                Risultato: $${p.displayAnswer}$
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-2.5">
+              <div class="flex gap-2">
+                <input id="prob-input-${p.id}" type="text" placeholder="Inserisci risultato..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-purple-500" />
+                <button onclick="checkProblem(${p.id})" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition shrink-0">
+                  Verifica
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="toggleEl('prob-hint-${p.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold transition">
+                  Suggerimento
+                </button>
+                <button onclick="revealProblemSolution(${p.id})" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-semibold transition">
+                  Mostra Soluzione
+                </button>
+              </div>
+              <div id="prob-feedback-${p.id}" class="text-xs font-semibold hidden"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderMathIn(container);
+    }
+
+    function markProblemCompleted(id) {
+      completedSet.add(`prob-${id}`);
+      saveProgress();
+      const card = document.getElementById(`prob-card-${id}`);
+      const status = document.getElementById(`prob-status-${id}`);
+      if (card) card.className = card.className.replace('border-slate-200', 'border-emerald-300 ring-1 ring-emerald-200');
+      if (status) {
+        status.textContent = '✓ Completato';
+        status.className = 'text-xs font-bold text-emerald-600';
+      }
+    }
+
+    function checkProblem(id) {
+      const p = problemsData.find(item => item.id === id);
+      const input = document.getElementById(`prob-input-${id}`);
+      const fb = document.getElementById(`prob-feedback-${id}`);
+      const userVal = normalizeAnswer(input.value);
+
+      if (!userVal) {
+        fb.textContent = 'Inserisci una risposta prima di verificare.';
+        fb.className = 'text-xs font-semibold text-amber-600';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      if (p.answer.includes(userVal)) {
+        fb.textContent = 'Esatto! Ottimo lavoro!';
+        fb.className = 'text-xs font-semibold text-emerald-600';
+        fb.classList.remove('hidden');
+        markProblemCompleted(id);
+        showToast(`Problema ${id} completato!`, 'bg-emerald-600');
+      } else {
+        fb.textContent = 'Non è esatto. Riprova o usa il suggerimento.';
+        fb.className = 'text-xs font-semibold text-rose-600';
+        fb.classList.remove('hidden');
+      }
+    }
+
+    function revealProblemSolution(id) {
+      const sol = document.getElementById(`prob-sol-${id}`);
+      if (sol) {
+        sol.classList.remove('hidden');
+        renderMathIn(sol);
+      }
+      markProblemCompleted(id);
+    }
+
+    // =========================================================================
+    // BILANCIA INTERATTIVA (Sezione Teoria)
+    // =========================================================================
+    let balanceState = { a: 2, b: 3, c: 7, step: 0, tilted: false };
+
+    function gcd(x, y) {
+      x = Math.abs(x);
+      y = Math.abs(y);
+      while (y) {
+        const t = y;
+        y = x % y;
+        x = t;
+      }
+      return x || 1;
+    }
+
+    function formatRatio(num, den) {
+      if (den < 0) { num = -num; den = -den; }
+      const d = gcd(num, den);
+      num /= d;
+      den /= d;
+      if (den === 1) return { plain: `${num}`, latex: `${num}` };
+      return {
+        plain: `${num}/${den}`,
+        latex: num < 0 ? `-\\frac{${Math.abs(num)}}{${den}}` : `\\frac{${num}}{${den}}`
+      };
+    }
+
+    function formatLeftExpr(a, b) {
+      const xPart = a === 1 ? 'x' : (a === -1 ? '-x' : `${a}x`);
+      if (b === 0) return xPart;
+      return b > 0 ? `${xPart} + ${b}` : `${xPart} - ${Math.abs(b)}`;
+    }
+
+    function updateBalanceButtons() {
+      const { a, b } = balanceState;
+      const btn1 = document.getElementById('balBtn1');
+      const btn2 = document.getElementById('balBtn2');
+      const btnErr = document.getElementById('balBtnErr');
+      if (!btn1 || !btn2 || !btnErr) return;
+
+      if (b > 0) {
+        btn1.textContent = `1° P.E.: Sottrai ${b} a entrambi`;
+        btnErr.textContent = `⚠ Togli ${b} solo a sinistra`;
+      } else if (b < 0) {
+        const absB = Math.abs(b);
+        btn1.textContent = `1° P.E.: Aggiungi ${absB} a entrambi`;
+        btnErr.textContent = `⚠ Aggiungi ${absB} solo a sinistra`;
+      } else {
+        btn1.textContent = '1° P.E.: (non necessario, b = 0)';
+        btnErr.textContent = '⚠ Modifica solo a sinistra';
+      }
+      btn2.textContent = `2° P.E.: Dividi entrambi per ${a}`;
+    }
+
+    function updateBalanceUI(leftText, rightText, eqLatex, angleDeg, msgHtml, msgClass) {
+      document.getElementById('leftPanText').textContent = leftText;
+      document.getElementById('rightPanText').textContent = rightText;
+      const eqEl = document.getElementById('balanceEqDisplay');
+      eqEl.textContent = `$${eqLatex}$`;
+      renderMathIn(eqEl);
+
+      document.getElementById('balanceBeam').style.transform = `rotate(${angleDeg}deg)`;
+      document.getElementById('leftPan').style.transform = `rotate(${-angleDeg}deg)`;
+      document.getElementById('rightPan').style.transform = `rotate(${-angleDeg}deg)`;
+
+      const msgEl = document.getElementById('balanceMessage');
+      msgEl.innerHTML = msgHtml;
+      msgEl.className = `mt-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-center border ${msgClass}`;
+    }
+
+    function loadCustomBalance() {
+      const aVal = parseInt(document.getElementById('balInputA').value, 10);
+      const bVal = parseInt(document.getElementById('balInputB').value, 10);
+      const cVal = parseInt(document.getElementById('balInputC').value, 10);
+
+      if (isNaN(aVal) || isNaN(bVal) || isNaN(cVal)) {
+        showToast('Inserisci numeri interi validi per a, b e c.', 'bg-rose-600');
+        return;
+      }
+      if (aVal === 0) {
+        showToast('Il coefficiente a deve essere diverso da 0!', 'bg-amber-600');
+        return;
+      }
+
+      balanceState = { a: aVal, b: bVal, c: cVal, step: bVal === 0 ? 1 : 0, tilted: false };
+      updateBalanceButtons();
+      const leftExpr = formatLeftExpr(aVal, bVal);
+      updateBalanceUI(
+        leftExpr, `${cVal}`, `${leftExpr} = ${cVal}`, 0,
+        bVal === 0
+          ? 'La bilancia è in <strong>equilibrio</strong>. Non serve il 1° P.E.: applica direttamente il <strong>2° Principio</strong>!'
+          : 'La bilancia è in <strong>equilibrio</strong>. Scegli un\'operazione qui sotto!',
+        'bg-emerald-50 text-emerald-800 border-emerald-200'
+      );
+    }
+
+    function resetBalance() {
+      document.getElementById('balInputA').value = 2;
+      document.getElementById('balInputB').value = 3;
+      document.getElementById('balInputC').value = 7;
+      loadCustomBalance();
+    }
+
+    function applyBalanceOp(op) {
+      const { a, b, c } = balanceState;
+      const newRight = c - b;
+      const xPart = a === 1 ? 'x' : (a === -1 ? '-x' : `${a}x`);
+
+      if (op === 'step1') {
+        if (b === 0) {
+          showToast('b è già 0! Passa direttamente al 2° Principio.', 'bg-amber-600');
+          return;
+        }
+        if (balanceState.step === 0) {
+          balanceState.step = 1;
+          balanceState.tilted = false;
+          const actionText = b > 0 ? `togliendo ${b}` : `aggiungendo ${Math.abs(b)}`;
+          updateBalanceUI(
+            xPart, `${newRight}`, `${xPart} = ${newRight}`, 0,
+            `Perfetto! Hai applicato il <strong>1° Principio</strong>: ${actionText} da entrambi i piatti, l'equilibrio resta invariato.`,
+            'bg-indigo-50 text-indigo-800 border-indigo-200'
+          );
+        } else {
+          showToast(`Hai già applicato il 1° P.E.! Ora dividi per ${a}.`, 'bg-amber-600');
+        }
+      } else if (op === 'step2') {
+        if (balanceState.step === 1) {
+          balanceState.step = 2;
+          balanceState.tilted = false;
+          const sol = formatRatio(newRight, a);
+          updateBalanceUI(
+            'x', sol.plain, `x = ${sol.latex}`, 0,
+            `Eccellente! Hai applicato il <strong>2° Principio</strong>: dividendo entrambi i piatti per ${a}, hai isolato <strong>x = ${sol.plain}</strong>!`,
+            'bg-emerald-50 text-emerald-800 border-emerald-200'
+          );
+        } else if (balanceState.step === 0) {
+          showToast('Suggerimento: applica prima il 1° Principio per isolare la x!', 'bg-amber-600');
+        } else {
+          showToast('Equazione risolta! Modifica a, b, c o clicca Ricomincia.', 'bg-emerald-600');
+        }
+      } else if (op === 'unbalanced') {
+        balanceState.tilted = true;
+        const leftErr = b !== 0 ? xPart : formatLeftExpr(a, -1);
+        const descErr = b > 0 ? `Togliendo ${b} solo a sinistra` : (b < 0 ? `Aggiungendo ${Math.abs(b)} solo a sinistra` : 'Modificando solo il piatto sinistro');
+        updateBalanceUI(
+          leftErr, `${c}`, `${leftErr} \\neq ${c}`, 11,
+          `⚠ <strong>Equilibrio perso!</strong> ${descErr}, i due piatti non hanno più lo stesso peso.`,
+          'bg-rose-50 text-rose-800 border-rose-200'
+        );
+      }
+    }
+
+    // =========================================================================
+    // INIZIALIZZAZIONE
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const sidebarNav = document.getElementById('sidebarNav');
+      if (mobileBtn && sidebarNav) {
+        mobileBtn.addEventListener('click', () => {
+          sidebarNav.classList.toggle('hidden');
+        });
+      }
+
+      updateProgressUI();
+      renderGuided();
+      renderExercises('all');
+      renderGuidedProblems();
+      renderProblems('all');
+      renderMathIn(document.body);
+    });
+  </script>
+</body>
+</html>
